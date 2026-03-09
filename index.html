@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Azur — Boutique Hotel · Himarë</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@200;300;400;500&family=Cormorant:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+:root {
+  --sand: #F2EDE4;
+  --sand2: #EAE3D8;
+  --cream: #FAF8F5;
+  --ocean: #1C3D5A;
+  --ocean2: #2A5278;
+  --ocean-light: #3E7BA0;
+  --teal: #4A9BAD;
+  --teal-light: #7DBFCC;
+  --charcoal: #1E1E1E;
+  --charcoal2: #2D2D2D;
+  --muted: #8A8178;
+  --white: #FFFFFF;
+  --transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+body {
+  background: var(--cream);
+  color: var(--charcoal);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CURSOR */
+.cur {
+  width: 8px; height: 8px;
+  background: var(--ocean);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.08s, background 0.2s;
+  mix-blend-mode: multiply;
+}
+.cur-outline {
+  width: 32px; height: 32px;
+  border: 1px solid var(--ocean);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  opacity: 0.4;
+  transition: opacity 0.3s;
+}
+@media (max-width: 768px) { .cur, .cur-outline { display: none; } body { cursor: auto; } }
+
+/* ══════════ NAV ══════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 900;
+  padding: 0 6%;
+  height: 76px;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: var(--transition);
+}
+nav.solid {
+  background: rgba(250, 248, 245, 0.96);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(28,61,90,0.08);
+  height: 64px;
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.7rem;
+  font-weight: 300;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  color: var(--white);
+  text-decoration: none;
+  transition: color 0.4s;
+}
+nav.solid .nav-logo { color: var(--ocean); }
+
+.nav-links { display: flex; align-items: center; gap: 2.8rem; list-style: none; }
+.nav-links a {
+  font-size: 0.7rem; font-weight: 400; letter-spacing: 2.5px;
+  text-transform: uppercase; text-decoration: none;
+  color: rgba(255,255,255,0.75);
+  transition: color 0.3s; position: relative;
+}
+nav.solid .nav-links a { color: var(--muted); }
+.nav-links a:hover { color: var(--white) !important; }
+nav.solid .nav-links a:hover { color: var(--ocean) !important; }
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -3px; left: 0;
+  width: 0; height: 1px; background: currentColor;
+  transition: width 0.4s ease;
+}
+.nav-links a:hover::after { width: 100%; }
+.nav-book {
+  padding: 10px 26px;
+  border: 1px solid rgba(255,255,255,0.5);
+  color: var(--white) !important;
+  font-size: 0.68rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 2.5px !important;
+  border-radius: 1px;
+  transition: all 0.3s !important;
+}
+.nav-book:hover { background: var(--white) !important; color: var(--ocean) !important; border-color: var(--white) !important; }
+nav.solid .nav-book { border-color: var(--ocean) !important; color: var(--ocean) !important; }
+nav.solid .nav-book:hover { background: var(--ocean) !important; color: var(--white) !important; }
+.nav-book::after { display: none !important; }
+
+/* HAMBURGER */
+.burger { display: none; flex-direction: column; gap: 6px; cursor: pointer; z-index: 950; padding: 6px; }
+.burger span {
+  display: block; width: 24px; height: 1.5px;
+  background: var(--white);
+  transition: all 0.35s ease; transform-origin: center;
+}
+nav.solid .burger span { background: var(--ocean); }
+.burger.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.burger.open span:nth-child(2) { opacity: 0; }
+.burger.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+/* MOBILE NAV */
+.mob-nav {
+  position: fixed; inset: 0;
+  background: var(--ocean);
+  z-index: 890;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 0;
+  transform: translateX(100%);
+  transition: transform 0.6s cubic-bezier(0.77,0,0.18,1);
+}
+.mob-nav.open { transform: translateX(0); }
+.mob-nav a {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.6rem; font-weight: 300;
+  letter-spacing: 4px; text-transform: uppercase;
+  color: rgba(242,237,228,0.5);
+  text-decoration: none;
+  padding: 16px 40px;
+  width: 100%; text-align: center;
+  transition: color 0.3s;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  transform: translateX(60px); opacity: 0;
+  transition: color 0.3s, transform 0.5s ease, opacity 0.5s ease;
+}
+.mob-nav.open a { transform: translateX(0); opacity: 1; }
+.mob-nav.open a:nth-child(1) { transition-delay: 0.1s; }
+.mob-nav.open a:nth-child(2) { transition-delay: 0.15s; }
+.mob-nav.open a:nth-child(3) { transition-delay: 0.2s; }
+.mob-nav.open a:nth-child(4) { transition-delay: 0.25s; }
+.mob-nav.open a:nth-child(5) { transition-delay: 0.3s; }
+.mob-nav.open a:nth-child(6) { transition-delay: 0.35s; }
+.mob-nav a:hover { color: var(--sand) !important; }
+.mob-book-btn {
+  margin-top: 20px;
+  background: var(--teal) !important;
+  color: var(--white) !important;
+  font-size: 0.75rem !important;
+  font-family: 'DM Sans', sans-serif !important;
+  font-weight: 500 !important;
+  letter-spacing: 3px !important;
+  padding: 18px 60px !important;
+  border: none !important;
+  border-bottom: none !important;
+}
+
+/* ══════════ HERO ══════════ */
+#hero {
+  position: relative; height: 100vh; min-height: 680px;
+  display: flex; align-items: flex-end;
+  overflow: hidden;
+}
+#heroCanvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; z-index: 0;
+}
+.hero-photo {
+  position: absolute; inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?w=1600&q=85');
+  background-size: cover; background-position: center 40%;
+  z-index: 1;
+}
+.hero-photo::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    170deg,
+    rgba(28,61,90,0.15) 0%,
+    rgba(28,61,90,0.05) 30%,
+    rgba(10,25,40,0.55) 70%,
+    rgba(10,25,40,0.85) 100%
+  );
+}
+.hero-body {
+  position: relative; z-index: 3;
+  padding: 0 8% 9%;
+  max-width: 800px;
+}
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 14px;
+  font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--teal-light); font-weight: 400; margin-bottom: 1.4rem;
+  opacity: 0; transform: translateY(16px);
+  animation: riseIn 0.9s ease 0.4s forwards;
+}
+.hero-eyebrow::before { content: ''; display: block; width: 36px; height: 1px; background: var(--teal-light); }
+.hero-h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.8rem, 8vw, 7.5rem);
+  font-weight: 300; line-height: 0.93; letter-spacing: -1px;
+  color: var(--white); margin-bottom: 1.6rem;
+  opacity: 0; transform: translateY(24px);
+  animation: riseIn 1s ease 0.6s forwards;
+}
+.hero-h1 em { font-style: italic; color: var(--teal-light); font-weight: 300; }
+.hero-p {
+  font-size: 0.9rem; font-weight: 300; line-height: 1.9;
+  color: rgba(242,237,228,0.65); max-width: 420px;
+  margin-bottom: 2.4rem;
+  opacity: 0; transform: translateY(16px);
+  animation: riseIn 0.9s ease 0.85s forwards;
+}
+.hero-actions {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  opacity: 0; transform: translateY(14px);
+  animation: riseIn 0.9s ease 1.05s forwards;
+}
+.btn-solid {
+  display: inline-block; padding: 15px 38px;
+  background: var(--teal); color: var(--white);
+  font-size: 0.68rem; font-weight: 500; letter-spacing: 2.5px; text-transform: uppercase;
+  text-decoration: none; border-radius: 1px;
+  transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+  border: none; cursor: pointer;
+}
+.btn-solid:hover { background: var(--teal-light); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(74,155,173,0.3); }
+.btn-ghost {
+  display: inline-block; padding: 15px 38px;
+  background: transparent; color: var(--white);
+  font-size: 0.68rem; font-weight: 400; letter-spacing: 2.5px; text-transform: uppercase;
+  text-decoration: none; border-radius: 1px;
+  border: 1px solid rgba(255,255,255,0.3);
+  transition: all 0.3s; cursor: pointer;
+}
+.btn-ghost:hover { border-color: var(--white); background: rgba(255,255,255,0.08); transform: translateY(-2px); }
+
+/* Scroll hint */
+.scroll-hint {
+  position: absolute; right: 6%; bottom: 9%;
+  z-index: 3; display: flex; flex-direction: column;
+  align-items: center; gap: 10px;
+  opacity: 0; animation: fadeIn 1s ease 1.6s forwards;
+}
+.scroll-hint span {
+  writing-mode: vertical-rl; font-size: 0.58rem; letter-spacing: 3px;
+  text-transform: uppercase; color: rgba(255,255,255,0.35);
+}
+.scroll-bar {
+  width: 1px; height: 56px;
+  background: linear-gradient(to bottom, rgba(74,155,173,0.7), transparent);
+  animation: bar 2.5s ease-in-out infinite;
+}
+@keyframes bar { 0%,100%{opacity:0.4;transform:scaleY(1)} 50%{opacity:1;transform:scaleY(1.15)} }
+
+/* ══════════ BOOKING STRIP ══════════ */
+.booking-strip {
+  background: var(--ocean);
+  padding: 0 8%;
+}
+.booking-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  gap: 0;
+  align-items: stretch;
+  min-height: 78px;
+}
+.book-field {
+  padding: 0 28px;
+  display: flex; flex-direction: column; justify-content: center;
+  border-right: 1px solid rgba(255,255,255,0.1);
+  cursor: pointer; transition: background 0.3s;
+}
+.book-field:hover { background: rgba(255,255,255,0.05); }
+.book-field label {
+  font-size: 0.58rem; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--teal-light); font-weight: 500; margin-bottom: 3px;
+}
+.book-field input, .book-field select {
+  background: transparent; border: none; outline: none;
+  color: var(--sand); font-size: 0.85rem; font-family: 'DM Sans', sans-serif;
+  font-weight: 300; cursor: pointer; width: 100%;
+}
+.book-field input::placeholder { color: rgba(242,237,228,0.45); }
+.book-field select option { background: var(--ocean2); color: var(--sand); }
+.book-submit {
+  background: var(--teal);
+  border: none; cursor: pointer;
+  padding: 0 40px;
+  font-size: 0.68rem; font-weight: 500; letter-spacing: 2.5px;
+  text-transform: uppercase; color: var(--white);
+  transition: background 0.3s;
+  white-space: nowrap;
+}
+.book-submit:hover { background: var(--teal-light); }
+
+/* ══════════ INTRO SECTION ══════════ */
+#intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 560px;
+}
+.intro-left {
+  padding: 100px 8% 100px 10%;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.intro-right {
+  position: relative; overflow: hidden;
+}
+.intro-right img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: saturate(0.85) brightness(0.95);
+  transition: transform 0.9s ease;
+}
+.intro-right:hover img { transform: scale(1.04); }
+.intro-counter {
+  position: absolute; bottom: 32px; left: -24px;
+  background: var(--cream); padding: 20px 24px 20px 30px;
+  z-index: 2;
+}
+.intro-counter .big {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem; font-weight: 300; line-height: 1;
+  color: var(--ocean);
+}
+.intro-counter .small {
+  font-size: 0.6rem; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--muted); font-weight: 500;
+}
+
+.tag {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-size: 0.62rem; letter-spacing: 3.5px; text-transform: uppercase;
+  color: var(--teal); font-weight: 500; margin-bottom: 1.2rem;
+}
+.tag::before { content: ''; display: block; width: 28px; height: 1px; background: var(--teal); }
+.h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 300; line-height: 1.15;
+  color: var(--ocean); margin-bottom: 1.5rem;
+}
+.h2 em { font-style: italic; }
+.body-text {
+  font-size: 0.88rem; font-weight: 300; line-height: 1.95;
+  color: var(--muted); margin-bottom: 1.4rem;
+}
+.icon-list {
+  display: flex; flex-direction: column; gap: 0.9rem;
+  list-style: none; margin-top: 1.8rem;
+}
+.icon-list li {
+  display: flex; align-items: center; gap: 14px;
+  font-size: 0.8rem; font-weight: 400; color: var(--charcoal2);
+}
+.icon-list li::before {
+  content: '';
+  width: 20px; height: 1px; background: var(--teal); flex-shrink: 0;
+}
+
+/* ══════════ ROOMS ══════════ */
+#rooms {
+  background: var(--sand2);
+  padding: 100px 0;
+}
+.rooms-header {
+  padding: 0 10%;
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-bottom: 60px;
+}
+.view-all {
+  font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--ocean); text-decoration: none; font-weight: 500;
+  border-bottom: 1px solid var(--ocean);
+  padding-bottom: 2px; transition: opacity 0.3s;
+}
+.view-all:hover { opacity: 0.6; }
+
+.rooms-track {
+  display: flex; gap: 3px;
+  overflow-x: auto; padding: 0 10% 4px;
+  scrollbar-width: none;
+}
+.rooms-track::-webkit-scrollbar { display: none; }
+.room-card {
+  flex-shrink: 0;
+  width: clamp(300px, 35vw, 440px);
+  background: var(--cream);
+  position: relative; overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.4s ease;
+}
+.room-card:hover { transform: translateY(-6px); }
+.room-card:hover .room-img img { transform: scale(1.07); }
+.room-img { height: 280px; overflow: hidden; }
+.room-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; filter: saturate(0.9); }
+.room-body { padding: 28px 28px 32px; }
+.room-type {
+  font-size: 0.58rem; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--teal); font-weight: 500; margin-bottom: 8px;
+}
+.room-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.55rem; font-weight: 400; color: var(--ocean);
+  margin-bottom: 10px; line-height: 1.2;
+}
+.room-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.8; font-weight: 300; margin-bottom: 22px; }
+.room-footer { display: flex; align-items: center; justify-content: space-between; }
+.room-price { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--ocean); font-weight: 300; }
+.room-price sup { font-size: 0.85rem; vertical-align: super; }
+.room-price sub { font-size: 0.65rem; color: var(--muted); font-family: 'DM Sans', sans-serif; font-weight: 300; }
+.room-btn {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid var(--ocean);
+  background: transparent; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ocean); font-size: 1.1rem;
+  transition: all 0.3s;
+}
+.room-btn:hover { background: var(--ocean); color: var(--white); }
+.room-amenities {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.room-amenity {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 0.66rem; color: var(--muted); font-weight: 300;
+}
+
+/* ══════════ EXPERIENCE SECTION ══════════ */
+#experience {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  background: var(--sand2);
+}
+.exp-card {
+  background: var(--cream);
+  padding: 60px 44px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.4s;
+}
+.exp-card:hover { background: var(--ocean); }
+.exp-card:hover .exp-num,
+.exp-card:hover .exp-title,
+.exp-card:hover .exp-desc { color: var(--sand); }
+.exp-card:hover .exp-icon { color: var(--teal-light); }
+.exp-card:hover .exp-line { background: var(--teal); }
+.exp-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 5rem; font-weight: 300; line-height: 1;
+  color: rgba(28,61,90,0.08); position: absolute;
+  top: 30px; right: 28px; transition: color 0.4s;
+}
+.exp-card:hover .exp-num { color: rgba(242,237,228,0.06); }
+.exp-icon { font-size: 2.2rem; margin-bottom: 1.5rem; display: block; transition: color 0.4s; color: var(--teal); }
+.exp-line { width: 28px; height: 1px; background: var(--teal); margin-bottom: 1.5rem; transition: background 0.4s; }
+.exp-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; font-weight: 400; color: var(--ocean);
+  margin-bottom: 1rem; line-height: 1.2; transition: color 0.4s;
+}
+.exp-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.85; font-weight: 300; transition: color 0.4s; }
+
+/* ══════════ CANVAS DIVIDER ══════════ */
+#waveDivider {
+  display: block;
+  width: 100%; height: 180px;
+  background: var(--ocean);
+}
+
+/* ══════════ ABOUT/STORY ══════════ */
+#story {
+  background: var(--ocean);
+  padding: 110px 10%;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 100px;
+  align-items: center;
+}
+#story .tag { color: var(--teal-light); }
+#story .tag::before { background: var(--teal-light); }
+#story .h2 { color: var(--sand); }
+#story .body-text { color: rgba(242,237,228,0.55); }
+.story-stats {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+  margin-top: 2rem;
+}
+.story-stat {
+  background: rgba(255,255,255,0.04);
+  padding: 28px 24px;
+  border: 1px solid rgba(255,255,255,0.06);
+  transition: background 0.3s;
+}
+.story-stat:hover { background: rgba(255,255,255,0.07); }
+.story-stat .s-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.6rem; font-weight: 300; color: var(--teal-light); line-height: 1;
+}
+.story-stat .s-label {
+  font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(242,237,228,0.4); margin-top: 6px; font-weight: 400;
+}
+.story-imgs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 3px; position: relative;
+}
+.story-img {
+  overflow: hidden; aspect-ratio: 3/4;
+}
+.story-img:nth-child(2) { margin-top: 44px; }
+.story-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: saturate(0.75) brightness(0.8);
+  transition: transform 0.7s ease, filter 0.4s;
+}
+.story-img:hover img { transform: scale(1.05); filter: saturate(0.9) brightness(0.9); }
+
+/* ══════════ TESTIMONIALS ══════════ */
+#testimonials {
+  background: var(--cream);
+  padding: 110px 10%;
+  text-align: center;
+}
+.test-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 3px; margin-top: 64px; text-align: left;
+}
+.test-card {
+  background: var(--sand2);
+  padding: 44px 36px;
+  position: relative;
+  transition: transform 0.3s;
+}
+.test-card:hover { transform: translateY(-4px); }
+.test-stars { color: var(--teal); letter-spacing: 3px; font-size: 0.75rem; margin-bottom: 1.4rem; }
+.test-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; font-weight: 300; font-style: italic;
+  line-height: 1.75; color: var(--charcoal2); margin-bottom: 1.8rem;
+}
+.test-author { display: flex; align-items: center; gap: 14px; }
+.test-av {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--ocean); display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 300;
+  color: var(--sand); flex-shrink: 0;
+  border: 1px solid rgba(28,61,90,0.2);
+}
+.test-name { font-size: 0.82rem; font-weight: 500; color: var(--ocean); }
+.test-from { font-size: 0.68rem; color: var(--muted); font-weight: 300; }
+.test-mark {
+  position: absolute; top: 24px; right: 28px;
+  font-family: 'Cormorant', serif; font-size: 6rem; font-style: italic;
+  color: rgba(28,61,90,0.06); line-height: 1;
+}
+
+/* ══════════ LOCATION ══════════ */
+#location {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 520px;
+}
+.loc-content {
+  background: var(--sand2);
+  padding: 90px 8% 90px 10%;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.loc-map { position: relative; overflow: hidden; }
+.loc-map img {
+  width: 100%; height: 100%;
+  object-fit: cover; filter: saturate(0.7) brightness(0.9);
+  transition: transform 0.7s ease;
+}
+.loc-map:hover img { transform: scale(1.04); }
+.loc-map-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to right, var(--sand2) 0%, transparent 25%);
+  pointer-events: none;
+}
+.loc-items { display: flex; flex-direction: column; gap: 1.4rem; margin-top: 2.4rem; }
+.loc-row { display: flex; gap: 18px; align-items: flex-start; }
+.loc-ic {
+  width: 38px; height: 38px; flex-shrink: 0;
+  border: 1px solid rgba(28,61,90,0.2); border-radius: 1px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--teal); font-size: 1rem;
+}
+.loc-lbl { font-size: 0.58rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--teal); font-weight: 500; margin-bottom: 2px; }
+.loc-val { font-size: 0.84rem; color: var(--charcoal2); font-weight: 300; line-height: 1.6; }
+
+/* ══════════ NEWSLETTER ══════════ */
+.newsletter {
+  background: var(--teal);
+  padding: 72px 10%;
+  text-align: center;
+}
+.newsletter h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 300; color: var(--white); margin-bottom: 0.8rem;
+}
+.newsletter p {
+  font-size: 0.85rem; color: rgba(255,255,255,0.7);
+  font-weight: 300; margin-bottom: 2rem;
+}
+.nl-form { display: flex; max-width: 460px; margin: 0 auto; }
+.nl-form input {
+  flex: 1; padding: 14px 20px;
+  border: none; background: rgba(255,255,255,0.15);
+  color: var(--white); font-family: 'DM Sans', sans-serif;
+  font-size: 0.84rem; outline: none; border-radius: 0;
+}
+.nl-form input::placeholder { color: rgba(255,255,255,0.45); }
+.nl-form button {
+  padding: 14px 28px; background: var(--ocean);
+  border: none; color: var(--white); cursor: pointer;
+  font-size: 0.68rem; font-weight: 500; letter-spacing: 2px;
+  text-transform: uppercase; transition: background 0.3s;
+  white-space: nowrap;
+}
+.nl-form button:hover { background: var(--ocean2); }
+
+/* ══════════ FOOTER ══════════ */
+footer {
+  background: var(--charcoal);
+  padding: 72px 10% 36px;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 50px; margin-bottom: 56px;
+}
+.f-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-weight: 300; letter-spacing: 8px;
+  text-transform: uppercase; color: var(--teal-light);
+  display: block; margin-bottom: 1rem;
+}
+.f-tagline { font-size: 0.78rem; color: rgba(255,255,255,0.25); font-weight: 300; line-height: 1.8; max-width: 240px; margin-bottom: 1.8rem; }
+.f-socials { display: flex; gap: 10px; }
+.f-soc {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(255,255,255,0.12);
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,0.35); text-decoration: none;
+  font-size: 0.75rem; transition: all 0.3s;
+}
+.f-soc:hover { border-color: var(--teal); color: var(--teal); }
+.f-col h5 {
+  font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--teal-light); font-weight: 500; margin-bottom: 1.4rem;
+}
+.f-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+.f-col ul a {
+  font-size: 0.8rem; color: rgba(255,255,255,0.3); text-decoration: none;
+  font-weight: 300; transition: color 0.3s;
+}
+.f-col ul a:hover { color: rgba(255,255,255,0.75); }
+.f-bottom {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 28px; display: flex;
+  justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+}
+.f-bottom p { font-size: 0.7rem; color: rgba(255,255,255,0.18); font-weight: 300; }
+.f-bottom span { color: var(--teal-light); }
+
+/* ══════════ ANIMATIONS ══════════ */
+@keyframes riseIn { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+.reveal { opacity:0; transform:translateY(36px); transition: opacity 0.75s ease, transform 0.75s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.reveal-left { opacity:0; transform:translateX(-36px); transition: opacity 0.75s ease, transform 0.75s ease; }
+.reveal-left.visible { opacity:1; transform:translateX(0); }
+.reveal-right { opacity:0; transform:translateX(36px); transition: opacity 0.75s ease, transform 0.75s ease; }
+.reveal-right.visible { opacity:1; transform:translateX(0); }
+
+/* ══════════ RESPONSIVE ══════════ */
+@media (max-width: 1100px) {
+  #intro { grid-template-columns: 1fr; }
+  .intro-right { height: 420px; }
+  #story { grid-template-columns: 1fr; gap: 56px; }
+  .story-imgs { max-width: 480px; }
+  .test-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  #experience { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 900px) {
+  #location { grid-template-columns: 1fr; }
+  .loc-map { min-height: 320px; }
+  .loc-map-overlay { background: linear-gradient(to bottom, var(--sand2) 0%, transparent 20%); }
+  .booking-inner { grid-template-columns: 1fr 1fr; }
+  .book-submit { grid-column: 1 / -1; padding: 18px; }
+  .rooms-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .burger { display: flex; }
+  .test-grid { grid-template-columns: 1fr; }
+  #experience { grid-template-columns: 1fr; }
+  #story { padding: 80px 6%; }
+  #testimonials { padding: 80px 6%; }
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  .booking-inner { grid-template-columns: 1fr; }
+  .book-field { padding: 14px 20px; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .book-submit { padding: 18px; }
+}
+@media (max-width: 500px) {
+  .hero-h1 { font-size: 3.2rem; }
+  .hero-actions { flex-direction: column; }
+  .story-imgs { grid-template-columns: 1fr; }
+  .story-img:nth-child(2) { margin-top: 0; }
+  .story-stats { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cur" id="cur"></div>
+<div class="cur-outline" id="curOutline"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">Azur</a>
+  <ul class="nav-links">
+    <li><a href="#intro">Historia</a></li>
+    <li><a href="#rooms">Dhomat</a></li>
+    <li><a href="#experience">Eksperienca</a></li>
+    <li><a href="#story">Rreth Nesh</a></li>
+    <li><a href="#location">Lokacioni</a></li>
+    <li><a href="#rooms" class="nav-book">Rezervo</a></li>
+  </ul>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mob-nav" id="mobNav">
+  <a href="#intro">Historia</a>
+  <a href="#rooms">Dhomat</a>
+  <a href="#experience">Eksperienca</a>
+  <a href="#story">Rreth Nesh</a>
+  <a href="#location">Lokacioni</a>
+  <a href="#rooms" class="mob-book-btn">Rezervo Tani</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-photo"></div>
+  <div class="hero-body">
+    <div class="hero-eyebrow">Boutique Hotel — Himarë, Riviera Shqiptare</div>
+    <h1 class="hero-h1">Ku deti<br>takon <em>qetësinë</em></h1>
+    <p class="hero-p">Azur është vendi ku hapësira, drita dhe deti bëhen një. Një gjendje e re, larg zhurmës — vetëm ju dhe horizonti.</p>
+    <div class="hero-actions">
+      <a href="#rooms" class="btn-solid">Shiko Dhomat</a>
+      <a href="#experience" class="btn-ghost">Eksploro</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-bar"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- BOOKING STRIP -->
+<div class="booking-strip">
+  <div class="booking-inner">
+    <div class="book-field">
+      <label>Check-in</label>
+      <input type="date" id="checkin">
+    </div>
+    <div class="book-field">
+      <label>Check-out</label>
+      <input type="date" id="checkout">
+    </div>
+    <div class="book-field">
+      <label>Mysafirë</label>
+      <select>
+        <option>1 Mysafir</option>
+        <option>2 Mysafirë</option>
+        <option>3 Mysafirë</option>
+        <option>4+ Mysafirë</option>
+      </select>
+    </div>
+    <button class="book-submit" onclick="handleBook()">Verifikoni Disponibilitetin</button>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section id="intro">
+  <div class="intro-left reveal-left">
+    <div class="tag">Filozofia Jonë</div>
+    <h2 class="h2">Çdo detaj<br>flet <em>rafinisë</em></h2>
+    <p class="body-text">Azur është dizajnuar si një shtëpi private mbi shkëmbinjtë e Himarës. Arkitektura bashkon gurët e vjetër të Rivierës me minimalitetin e brendshëm bashkëkohor.</p>
+    <p class="body-text">Vetëm 12 dhoma — secila me pamje deti, terrasë private dhe ndriçim natyror gjatë gjithë ditës. Asgjë e tepërt, asgjë e mangët.</p>
+    <ul class="icon-list">
+      <li>12 dhoma boutique me pamje deti</li>
+      <li>Terrasa private me jacuzzi</li>
+      <li>Brekfast nga produktet lokale</li>
+      <li>Spa & wellness me qetësi totale</li>
+      <li>Beach club ekskluziv 50m poshtë</li>
+    </ul>
+  </div>
+  <div class="intro-right reveal-right">
+    <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80" alt="Hotel Azur Himarë interior">
+    <div class="intro-counter">
+      <div class="big">12</div>
+      <div class="small">Dhoma<br>Ekskluzive</div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section id="rooms">
+  <div class="rooms-header reveal">
+    <div>
+      <div class="tag">Akomodimi</div>
+      <h2 class="h2">Hapësirat <em>tona</em></h2>
+    </div>
+    <a href="#" class="view-all">Shiko të gjitha →</a>
+  </div>
+  <div class="rooms-track">
+
+    <div class="room-card reveal">
+      <div class="room-img">
+        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&q=80" alt="Sea View Suite">
+      </div>
+      <div class="room-body">
+        <div class="room-type">Suite Premium</div>
+        <div class="room-name">Sea View Suite</div>
+        <div class="room-amenities">
+          <span class="room-amenity">🌊 Pamje deti</span>
+          <span class="room-amenity">🛁 Vaskë freestanding</span>
+          <span class="room-amenity">🏖 Terrasë</span>
+        </div>
+        <div class="room-desc">Suite gjenerueze 48m² me dritare panoramike, vaskë me pamje deti dhe terrasë private me krevat dielli.</div>
+        <div class="room-footer">
+          <div class="room-price"><sup>€</sup>380<sub>/natë</sub></div>
+          <button class="room-btn">→</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="room-card reveal">
+      <div class="room-img">
+        <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=600&q=80" alt="Cliff Junior Suite">
+      </div>
+      <div class="room-body">
+        <div class="room-type">Junior Suite</div>
+        <div class="room-name">Cliff Junior Suite</div>
+        <div class="room-amenities">
+          <span class="room-amenity">🪨 Mbi shkëmbinj</span>
+          <span class="room-amenity">🚿 Dush yjesh</span>
+          <span class="room-amenity">☕ Kafe privat</span>
+        </div>
+        <div class="room-desc">E ndërtuar mbi shkëmbinjtë e Himarës, kjo dhomë ofron perspektivën më dramatike të Adriatikut.</div>
+        <div class="room-footer">
+          <div class="room-price"><sup>€</sup>260<sub>/natë</sub></div>
+          <button class="room-btn">→</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="room-card reveal">
+      <div class="room-img">
+        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=600&q=80" alt="Garden Deluxe">
+      </div>
+      <div class="room-body">
+        <div class="room-type">Deluxe Room</div>
+        <div class="room-name">Garden Deluxe</div>
+        <div class="room-amenities">
+          <span class="room-amenity">🌿 Kopsht privat</span>
+          <span class="room-amenity">🌅 Pamje perëndim</span>
+          <span class="room-amenity">🍃 Qetësi totale</span>
+        </div>
+        <div class="room-desc">Dhoma me hyrje direkte nga kopshti mediterranean, e rrethuar nga ullishte dhe bimë aromatike.</div>
+        <div class="room-footer">
+          <div class="room-price"><sup>€</sup>190<sub>/natë</sub></div>
+          <button class="room-btn">→</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="room-card reveal">
+      <div class="room-img">
+        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600&q=80" alt="Penthouse">
+      </div>
+      <div class="room-body">
+        <div class="room-type">Penthouse</div>
+        <div class="room-name">Azur Penthouse</div>
+        <div class="room-amenities">
+          <span class="room-amenity">♾ Pool privat</span>
+          <span class="room-amenity">🍾 Butler 24/7</span>
+          <span class="room-amenity">🌅 360° View</span>
+        </div>
+        <div class="room-desc">Kati i fundit. Pishinë private, kuzhinë e plotë, sallë pritjeje dhe pamje 360° mbi gjithë Rivierën.</div>
+        <div class="room-footer">
+          <div class="room-price"><sup>€</sup>680<sub>/natë</sub></div>
+          <button class="room-btn">→</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="exp-card reveal">
+    <div class="exp-num">01</div>
+    <span class="exp-icon">🌊</span>
+    <div class="exp-line"></div>
+    <div class="exp-title">Beach Club Privat</div>
+    <div class="exp-desc">Plazh ekskluziv vetëm për mysafirët tanë. Shëzlongë me peshqir liri, bar me pije të ftohta dhe muzikë ambient gjatë gjithë ditës.</div>
+  </div>
+  <div class="exp-card reveal">
+    <div class="exp-num">02</div>
+    <span class="exp-icon">🧖</span>
+    <div class="exp-line"></div>
+    <div class="exp-title">Spa & Wellness</div>
+    <div class="exp-desc">Trajtim holistik me produkte vendase nga bimët e Rivierës. Masazh, hamam dhe terapi me vaj ulliri të fshatrave rreth Himarës.</div>
+  </div>
+  <div class="exp-card reveal">
+    <div class="exp-num">03</div>
+    <span class="exp-icon">🍽</span>
+    <div class="exp-line"></div>
+    <div class="exp-title">Restaurant Azur</div>
+    <div class="exp-desc">Peshk i ditës, produkte organike lokale dhe verë shqiptare. Tryeza mbi terrasën me perëndim dielli mbi det.</div>
+  </div>
+  <div class="exp-card reveal">
+    <div class="exp-num">04</div>
+    <span class="exp-icon">⛵</span>
+    <div class="exp-line"></div>
+    <div class="exp-title">Eksursione Detare</div>
+    <div class="exp-desc">Barka jonë private ju çon te shpellat e fshehta dhe plazhet e paarritshme të Rivierës Shqiptare.</div>
+  </div>
+  <div class="exp-card reveal">
+    <div class="exp-num">05</div>
+    <span class="exp-icon">🫒</span>
+    <div class="exp-line"></div>
+    <div class="exp-title">Brekfast Mediteran</div>
+    <div class="exp-desc">Mjalt malore, djathë i bardhë, ullinj, fruta sezoni dhe bukë furre — servuar çdo mëngjes mbi terrasën tuaj.</div>
+  </div>
+  <div class="exp-card reveal">
+    <div class="exp-num">06</div>
+    <span class="exp-icon">🌄</span>
+    <div class="exp-line"></div>
+    <div class="exp-title">Hiking & Natyrë</div>
+    <div class="exp-desc">Shtigje të guiduara nëpër malet e Himarës, kalaja e vjetër dhe fshatrat tradicionale. Shqipëria e vërtetë.</div>
+  </div>
+</section>
+
+<!-- WAVE CANVAS DIVIDER -->
+<canvas id="waveDivider"></canvas>
+
+<!-- STORY -->
+<section id="story">
+  <div class="reveal-left">
+    <div class="tag">Rreth Nesh</div>
+    <h2 class="h2" style="color:var(--sand)">Ndërtuar me <em>dashurinë</em><br>për Rivierën</h2>
+    <p class="body-text">Azur lindi nga dëshira e thjeshtë: të krijojmë hapësirën ku do donim ne vetë të qëndronim. Një hotel si shtëpi — personal, i qetë, autentik.</p>
+    <p class="body-text">Arkitektura e gurit dhe drurit, qilimtë me gërshetim tradicional shqiptar dhe kopshti me luleshtrydhe — çdo cep i Azur tregon historinë e kësaj toke.</p>
+    <div class="story-stats">
+      <div class="story-stat"><div class="s-num">12</div><div class="s-label">Dhoma</div></div>
+      <div class="story-stat"><div class="s-num">98%</div><div class="s-label">Kënaqësi</div></div>
+      <div class="story-stat"><div class="s-num">8+</div><div class="s-label">Vjet</div></div>
+      <div class="story-stat"><div class="s-num">4.9★</div><div class="s-label">Vlerësim</div></div>
+    </div>
+  </div>
+  <div class="story-imgs reveal-right">
+    <div class="story-img">
+      <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=500&q=80" alt="Hotel exterior">
+    </div>
+    <div class="story-img">
+      <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=500&q=80" alt="Hotel pool">
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="reveal">
+    <div class="tag" style="justify-content:center">Çfarë Thonë Mysafirët</div>
+    <h2 class="h2" style="color:var(--ocean)">Fjalë nga <em>zemra</em></h2>
+  </div>
+  <div class="test-grid">
+    <div class="test-card reveal">
+      <div class="test-mark">"</div>
+      <div class="test-stars">★★★★★</div>
+      <div class="test-quote">Ndoshta vendi më i bukur ku kam fjetur ndonjëherë. Pamja nga terrasa, heshtja e mëngjesit dhe brekfasti — të pafshme.</div>
+      <div class="test-author">
+        <div class="test-av">SB</div>
+        <div><div class="test-name">Sofia Bianchi</div><div class="test-from">Milano, Itali</div></div>
+      </div>
+    </div>
+    <div class="test-card reveal">
+      <div class="test-mark">"</div>
+      <div class="test-stars">★★★★★</div>
+      <div class="test-quote">Shërbimi ishte jashtëzakonisht i personalizuar. Ndjeheshim si mysafirë të familjes, jo si klientë. Do kthehemi patjetër.</div>
+      <div class="test-author">
+        <div class="test-av">MK</div>
+        <div><div class="test-name">Markus Klein</div><div class="test-from">Mynih, Gjermani</div></div>
+      </div>
+    </div>
+    <div class="test-card reveal">
+      <div class="test-mark">"</div>
+      <div class="test-stars">★★★★★</div>
+      <div class="test-quote">Azur është sekreti më i bukur i Rivierës Shqiptare. Çmim i drejtë për luksin real që ofron. Absolutisht i papërsëritshëm.</div>
+      <div class="test-author">
+        <div class="test-av">AL</div>
+        <div><div class="test-name">Arjana Leka</div><div class="test-from">Tiranë, Shqipëri</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location" style="padding:0">
+  <div class="loc-content reveal-left">
+    <div class="tag">Ku Jemi</div>
+    <h2 class="h2">Zemra e <em>Rivierës</em></h2>
+    <div class="loc-items">
+      <div class="loc-row">
+        <div class="loc-ic">📍</div>
+        <div><div class="loc-lbl">Adresa</div><div class="loc-val">Rruga e Detit, Nr. 7<br>Himarë, Vlorë, Shqipëri</div></div>
+      </div>
+      <div class="loc-row">
+        <div class="loc-ic">✈️</div>
+        <div><div class="loc-lbl">Nga Aeroporti</div><div class="loc-val">Aeroporti Sarandë — 25 min<br>Aeroporti Tiranë — 3.5 orë</div></div>
+      </div>
+      <div class="loc-row">
+        <div class="loc-ic">🕐</div>
+        <div><div class="loc-lbl">Check-in / Check-out</div><div class="loc-val">Check-in: 15:00 · Check-out: 11:00</div></div>
+      </div>
+      <div class="loc-row">
+        <div class="loc-ic">📞</div>
+        <div><div class="loc-lbl">Rezervime</div><div class="loc-val">+355 69 200 0000</div></div>
+      </div>
+    </div>
+    <div style="margin-top:2.4rem">
+      <a href="#rooms" class="btn-solid">Rezervo Tani</a>
+    </div>
+  </div>
+  <div class="loc-map reveal-right">
+    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&q=80" alt="Himarë Riviera View">
+    <div class="loc-map-overlay"></div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter">
+  <h3>Qëndroni të Informuar</h3>
+  <p>Oferta ekskluzive, disponibiliteti i parë dhe historia e Rivierës — direkt te ju.</p>
+  <div class="nl-form">
+    <input type="email" placeholder="emaili juaj@adresa.al">
+    <button>Abono</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <span class="f-logo">Azur</span>
+      <p class="f-tagline">Boutique Hotel mbi shkëmbinjtë e Rivierës Shqiptare. Ku deti takon qetësinë.</p>
+      <div class="f-socials">
+        <a href="#" class="f-soc">ig</a>
+        <a href="#" class="f-soc">fb</a>
+        <a href="#" class="f-soc">wa</a>
+        <a href="#" class="f-soc">bk</a>
+      </div>
+    </div>
+    <div class="f-col">
+      <h5>Hotel</h5>
+      <ul>
+        <li><a href="#rooms">Dhomat & Suites</a></li>
+        <li><a href="#experience">Beach Club</a></li>
+        <li><a href="#experience">Spa & Wellness</a></li>
+        <li><a href="#experience">Restaurant</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h5>Info</h5>
+      <ul>
+        <li><a href="#story">Historia</a></li>
+        <li><a href="#testimonials">Recensionet</a></li>
+        <li><a href="#location">Si të Arrihet</a></li>
+        <li><a href="#">Politika e Anulimit</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h5>Kontakt</h5>
+      <ul>
+        <li><a href="tel:+355692000000">+355 69 200 0000</a></li>
+        <li><a href="mailto:info@azur.al">info@azur.al</a></li>
+        <li><a href="#location">Himarë, Shqipëri</a></li>
+        <li><a href="#">Check-in: 15:00</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="f-bottom">
+    <p>© 2024 <span>Azur Boutique Hotel</span>. Të gjitha të drejtat e rezervuara.</p>
+    <p>Himarë · <span>Riviera Shqiptare</span></p>
+  </div>
+</footer>
+
+<script>
+// ─── CURSOR ───
+const cur = document.getElementById('cur');
+const curOutline = document.getElementById('curOutline');
+let mx = 0, my = 0, ox = 0, oy = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cur.style.left = mx+'px'; cur.style.top = my+'px'; });
+(function raf() { ox += (mx-ox)*0.1; oy += (my-oy)*0.1; curOutline.style.left=ox+'px'; curOutline.style.top=oy+'px'; requestAnimationFrame(raf); })();
+document.querySelectorAll('a,button,.room-card,.exp-card').forEach(el => {
+  el.addEventListener('mouseenter', () => { cur.style.transform='translate(-50%,-50%) scale(3)'; cur.style.background='var(--teal)'; curOutline.style.opacity='0.15'; });
+  el.addEventListener('mouseleave', () => { cur.style.transform='translate(-50%,-50%) scale(1)'; cur.style.background='var(--ocean)'; curOutline.style.opacity='0.4'; });
+});
+
+// ─── NAVBAR ───
+const navEl = document.getElementById('nav');
+window.addEventListener('scroll', () => navEl.classList.toggle('solid', scrollY > 40));
+
+// ─── BURGER ───
+const burgerEl = document.getElementById('burger');
+const mobNavEl = document.getElementById('mobNav');
+let navOpen = false;
+burgerEl.addEventListener('click', () => {
+  navOpen = !navOpen;
+  burgerEl.classList.toggle('open', navOpen);
+  mobNavEl.classList.toggle('open', navOpen);
+  document.body.style.overflow = navOpen ? 'hidden' : '';
+});
+mobNavEl.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  navOpen = false; burgerEl.classList.remove('open'); mobNavEl.classList.remove('open'); document.body.style.overflow = '';
+}));
+
+// ─── REVEAL OBSERVER ───
+const io = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 90);
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el => io.observe(el));
+
+// ─── HERO 3D CANVAS ───
+(function heroCanvas() {
+  const c = document.getElementById('heroCanvas');
+  const ctx = c.getContext('2d');
+  let W, H, t = 0, pmx = 0, pmy = 0;
+
+  function resize() { W = c.width = c.offsetWidth; H = c.height = c.offsetHeight; }
+  resize(); window.addEventListener('resize', resize);
+  document.addEventListener('mousemove', e => { pmx = e.clientX / W; pmy = e.clientY / H; });
+
+  // Stars / dust particles
+  const stars = Array.from({length: 90}, () => ({
+    x: Math.random(), y: Math.random(),
+    r: Math.random() * 1.5 + 0.3,
+    speed: Math.random() * 0.0003 + 0.0001,
+    op: Math.random() * 0.5 + 0.1,
+    twinkle: Math.random() * Math.PI * 2
+  }));
+
+  // Floating light orbs
+  const orbs = Array.from({length: 4}, () => ({
+    x: Math.random(), y: Math.random() * 0.6,
+    r: Math.random() * 160 + 80,
+    phase: Math.random() * Math.PI * 2,
+    driftX: (Math.random() - 0.5) * 0.0002,
+    driftY: (Math.random() - 0.5) * 0.0001,
+  }));
+
+  // Geometric thin lines (horizon lines effect)
+  function drawLines() {
+    for (let i = 0; i < 5; i++) {
+      const y = H * (0.45 + i * 0.08 + Math.sin(t * 0.004 + i) * 0.01);
+      ctx.beginPath();
+      ctx.moveTo(0, y); ctx.lineTo(W, y);
+      ctx.strokeStyle = `rgba(74,155,173,${0.04 - i * 0.006})`;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+  }
+
+  function frame() {
+    ctx.clearRect(0, 0, W, H);
+
+    // Mouse-reactive glow
+    const mg = ctx.createRadialGradient(pmx*W, pmy*H, 0, pmx*W, pmy*H, 350);
+    mg.addColorStop(0, 'rgba(74,155,173,0.07)');
+    mg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = mg; ctx.fillRect(0, 0, W, H);
+
+    // Orbs
+    orbs.forEach(o => {
+      o.phase += 0.004;
+      o.x = Math.max(0.05, Math.min(0.95, o.x + Math.sin(o.phase * 0.6) * o.driftX));
+      o.y = Math.max(0.02, Math.min(0.85, o.y + Math.cos(o.phase * 0.4) * o.driftY));
+      const gx = o.x * W, gy = o.y * H;
+      const g = ctx.createRadialGradient(gx, gy, 0, gx, gy, o.r);
+      g.addColorStop(0, 'rgba(74,155,173,0.06)');
+      g.addColorStop(0.5, 'rgba(28,61,90,0.03)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.beginPath(); ctx.arc(gx, gy, o.r, 0, Math.PI*2);
+      ctx.fillStyle = g; ctx.fill();
+    });
+
+    // Stars
+    stars.forEach(s => {
+      s.twinkle += 0.02;
+      const opacity = s.op * (0.6 + 0.4 * Math.sin(s.twinkle));
+      ctx.beginPath();
+      ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(242,237,228,${opacity})`;
+      ctx.fill();
+      s.y -= s.speed;
+      if (s.y < -0.01) { s.y = 1.01; s.x = Math.random(); }
+    });
+
+    drawLines();
+    t++;
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+// ─── WAVE DIVIDER CANVAS ───
+(function waveCanvas() {
+  const c = document.getElementById('waveDivider');
+  const ctx = c.getContext('2d');
+  let W, H = 180, t = 0;
+
+  function resize() { W = c.width = c.offsetWidth; c.height = H; }
+  resize(); window.addEventListener('resize', resize);
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    // Background = sand2 (#EAE3D8)
+    ctx.fillStyle = '#EAE3D8';
+    ctx.fillRect(0, 0, W, H);
+
+    // Wave layers from ocean color
+    const waves = [
+      { amp: 22, freq: 0.006, speed: 0.018, yBase: 0.55, color: 'rgba(28,61,90,0.12)' },
+      { amp: 18, freq: 0.008, speed: 0.025, yBase: 0.62, color: 'rgba(28,61,90,0.25)' },
+      { amp: 14, freq: 0.011, speed: 0.032, yBase: 0.72, color: 'rgba(28,61,90,0.5)' },
+      { amp:  8, freq: 0.015, speed: 0.04,  yBase: 0.82, color: '#1C3D5A' },
+    ];
+
+    waves.forEach(w => {
+      ctx.beginPath();
+      ctx.moveTo(0, H);
+      for (let x = 0; x <= W; x += 3) {
+        const y = w.yBase * H + Math.sin(x * w.freq + t * w.speed) * w.amp
+                               + Math.sin(x * w.freq * 1.6 + t * w.speed * 0.7) * (w.amp * 0.4);
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(W, H); ctx.lineTo(0, H);
+      ctx.fillStyle = w.color; ctx.fill();
+    });
+
+    t++;
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ─── BOOKING DATE DEFAULTS ───
+const today = new Date();
+const tomorrow = new Date(today); tomorrow.setDate(today.getDate() + 1);
+const d2 = new Date(today); d2.setDate(today.getDate() + 3);
+document.getElementById('checkin').value = tomorrow.toISOString().split('T')[0];
+document.getElementById('checkout').value = d2.toISOString().split('T')[0];
+
+function handleBook() {
+  const btn = document.querySelector('.book-submit');
+  btn.textContent = '✓ Duke kërkuar...';
+  setTimeout(() => { btn.textContent = 'Verifikoni Disponibilitetin'; }, 2000);
+}
+
+// ─── SMOOTH ANCHOR SCROLL ───
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+</script>
+</body>
+    </html>
